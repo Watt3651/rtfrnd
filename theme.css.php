@@ -66,6 +66,22 @@ a:hover{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
 }
 
+.auth-logo-wrap{
+  margin:0 auto 4px;
+  max-width:260px;
+  background:transparent;
+  border-radius:14px;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.auth-logo-wrap img{
+  display:block;
+  width:100%;
+  height:auto;
+  vertical-align:middle;
+}
+
 .auth-title{
   font-size:20px;
   font-weight:600;

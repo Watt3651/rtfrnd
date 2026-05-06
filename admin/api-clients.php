@@ -58,22 +58,13 @@ $clients = getApiClients();
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="topbar">
-  <div>
-    <div style="font-weight:600">จัดการ API Clients</div>
-    <div style="font-size:12px;opacity:.8"><?= SITE_NAME ?></div>
-  </div>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../index.php">Dashboard</a>
-    <?php if (userCanEditReadiness(currentUser())): ?><a href="../input.php">กรอกข้อมูล</a><?php endif; ?>
-    <a href="users.php">ผู้ใช้</a>
-    <a href="units.php">หน่วย</a>
-    <?php if (currentUserCan('manage:items')): ?><a href="readiness-items.php">รายการประเมิน</a><?php endif; ?>
-    <a href="mock-percent-mappings.php">Mock API Map</a>
-    <?php if (currentUserCan('view:audit')): ?><a href="audit-log.php">Audit Log</a><?php endif; ?>
-    <a href="../logout.php">ออกจากระบบ</a>
-  </div>
-</div>
+<?php
+$navBase = '../';
+$navCurrent = 'api_clients';
+$navPageTitle = 'จัดการ API Clients';
+$navPageSubtitle = SITE_NAME;
+require __DIR__ . '/../includes/app_shell_start.php';
+?>
 
 <div class="container">
   <?php if ($message): ?><div class="msg ok"><?= htmlspecialchars($message) ?></div><?php endif; ?>
@@ -183,5 +174,6 @@ $clients = getApiClients();
     </table>
   </div>
 </div>
+<?php require __DIR__ . '/../includes/app_shell_end.php'; ?>
 </body>
 </html>

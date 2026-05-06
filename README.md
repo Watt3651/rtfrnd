@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# rtfrnd
-=======
 # ระบบรายงานสถานะความพร้อม — กองเรือยุทธการ
 
 เวอร์ชันนี้เปลี่ยนจากการเก็บข้อมูลใน `readiness.json` ไปเป็นฐานข้อมูลผ่าน PDO แล้ว โดยค่าเริ่มต้นใช้ SQLite ไฟล์ `data/readiness.sqlite` สำหรับ local/dev และรองรับ MySQL/MariaDB สำหรับ production พร้อม bootstrap schema, seed users, seed API client และย้ายข้อมูลเดิมจาก `data/readiness.json` ให้โดยอัตโนมัติเมื่อรันครั้งแรก
@@ -86,6 +83,18 @@ export READINESS_CALCULATED_ROWS=develop,efficiency
 - มิติที่ไม่แสดงจะยังคงอยู่ในฐานข้อมูลและ API ได้ตามปกติ และหน้า Input จะไม่ล้างค่าของมิติที่ซ่อนไว้ตอนกดบันทึก
 - ถ้ามีการตั้งค่าผ่านหน้า admin ระบบจะใช้ค่าจากฐานข้อมูลเป็นอันดับแรก และ env จะทำหน้าที่เป็น fallback/default
 
+การ mapping คะแนน `0/1/2` ไปเป็นเปอร์เซ็นต์สามารถตั้งได้ทั้งจาก env และจากหน้า admin `admin/readiness-display-settings.php`
+
+```bash
+export READINESS_SCORE_PERCENT_0=0
+export READINESS_SCORE_PERCENT_1=70
+export READINESS_SCORE_PERCENT_2=100
+```
+
+- ค่า default ปัจจุบันคือ `0 = 0%`, `1 = 70%`, `2 = 100%`
+- ถ้ามีการตั้งค่าผ่านหน้า admin ระบบจะใช้ค่าจากฐานข้อมูลก่อน และปุ่ม reset จะพากลับมาใช้ env/default
+- mapping นี้มีผลกับการคำนวณคะแนนรวมของแต่ละช่องโดยตรง แต่ยังคงเก็บข้อมูลดิบในฐานข้อมูลเป็น `0/1/2` เหมือนเดิม
+
 หมายเหตุ: schema จะถูกสร้างอัตโนมัติเมื่อเชื่อมต่อสำเร็จ
 
 ## 5. ผู้ใช้ตั้งต้นและการย้ายข้อมูลเดิม
@@ -109,8 +118,9 @@ export READINESS_CALCULATED_ROWS=develop,efficiency
 | http://[server-ip]/readiness/admin/users.php | จัดการผู้ใช้ |
 | http://[server-ip]/readiness/admin/units.php | จัดการหน่วย |
 | http://[server-ip]/readiness/admin/readiness-items.php | จัดการรายการประเมิน |
-| http://[server-ip]/readiness/admin/readiness-display-settings.php | ตั้งค่าการแสดงผลและการคำนวณรายมิติ |
+| http://[server-ip]/readiness/admin/readiness-display-settings.php | ตั้งค่าการแสดงผล, threshold สถานะ, และ mapping คะแนน 0/1/2 -> % |
 | http://[server-ip]/readiness/admin/readiness-sync.php | Preview diff / backup / apply sync |
+| http://[server-ip]/readiness/admin/manual-overrides.php | จัดการ manual override |
 | http://[server-ip]/readiness/admin/api-clients.php | จัดการ API clients |
 | http://[server-ip]/readiness/admin/mock-percent-mappings.php | จัดการ Mock API metric mappings |
 | http://[server-ip]/readiness/admin/audit-log.php | Audit log viewer |
@@ -180,7 +190,9 @@ curl -X POST http://[server-ip]/readiness/api/v1/ingest.php \
 
 - ถ้า API client ถูกผูกกับหน่วยไว้แล้ว ไม่จำเป็นต้องส่ง `unit_code`
 - ค่าความพร้อมต้องอยู่ในช่วง `0-2`
-- ปัจจุบันลำดับความสำคัญของข้อมูลคือ `manual` มาก่อน `integration_mock` มาก่อน `api`
+- Dashboard ใช้ค่าจาก integration เป็นหลักตามลำดับ `integration_mock` มาก่อน `api`
+- การกรอกจากหน้า `input.php` จะถูกเก็บเป็น `manual override` แยกต่างหาก และจะทับเฉพาะช่องที่ผู้ใช้เลือก override เท่านั้น
+- หากเลือก `ใช้ค่าจากระบบ` ในหน้า `input.php` ระบบจะล้าง override ของช่องนั้นและกลับไปแสดงค่าจาก integration ตามปกติ
 - สามารถกำหนด `allowed_ips` และ `rate_limit_per_minute` ต่อ client ได้จากหน้า admin
 - secret ของ API client จะถูกแสดงเพียงครั้งเดียวตอนสร้างหรือ rotate
 
@@ -421,4 +433,3 @@ readiness/
     ├── readiness.json
     └── readiness.sqlite
 ```
->>>>>>> 1bc2f7d (Start Project)

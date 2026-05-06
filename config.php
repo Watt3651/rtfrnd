@@ -143,6 +143,9 @@ define('LEGACY_DATA_FILE', __DIR__ . '/data/readiness.json');
 define('READINESS_SYNC_BACKUP_DIR', getenv('READINESS_SYNC_BACKUP_DIR') ?: (__DIR__ . '/data/backups/readiness-sync'));
 define('READINESS_VISIBLE_ROWS', trim((string) (getenv('READINESS_VISIBLE_ROWS') ?: '')));
 define('READINESS_CALCULATED_ROWS', trim((string) (getenv('READINESS_CALCULATED_ROWS') ?: '')));
+define('READINESS_SCORE_PERCENT_0', is_numeric(getenv('READINESS_SCORE_PERCENT_0')) ? (float) getenv('READINESS_SCORE_PERCENT_0') : 0.0);
+define('READINESS_SCORE_PERCENT_1', is_numeric(getenv('READINESS_SCORE_PERCENT_1')) ? (float) getenv('READINESS_SCORE_PERCENT_1') : 70.0);
+define('READINESS_SCORE_PERCENT_2', is_numeric(getenv('READINESS_SCORE_PERCENT_2')) ? (float) getenv('READINESS_SCORE_PERCENT_2') : 100.0);
 define('READINESS_READY_THRESHOLD', is_numeric(getenv('READINESS_READY_THRESHOLD')) ? (float) getenv('READINESS_READY_THRESHOLD') : 75.0);
 define('READINESS_WARNING_THRESHOLD', is_numeric(getenv('READINESS_WARNING_THRESHOLD')) ? (float) getenv('READINESS_WARNING_THRESHOLD') : 40.0);
 define('SYNC_ITEMS_FROM_CONFIG', filter_var(getenv('READINESS_SYNC_ITEMS_FROM_CONFIG') ?: '0', FILTER_VALIDATE_BOOLEAN));
@@ -206,9 +209,9 @@ if (!function_exists('readinessThemePresets')) {
             'text' => '#14202b',
             'text_muted' => '#5c6773',
             'text_soft' => '#7c8794',
-            'topbar_bg' => '#0f2942',
-            'topbar_link' => '#c5d9ed',
-            'topbar_link_hover' => '#ffffff',
+            'sidebar_bg' => '#0f2942',
+            'sidebar_link' => '#c5d9ed',
+            'sidebar_link_hover' => '#ffffff',
             'primary' => '#1c4f80',
             'primary_hover' => '#163e65',
             'primary_text' => '#ffffff',
@@ -234,15 +237,15 @@ if (!function_exists('readinessThemePresets')) {
             'success_bg' => '#EAF3DE',
             'success_text' => '#27500A',
             'success_border' => '#C0DD97',
-            'warning_bg' => '#FAEEDA',
+            'warning_bg' => '#FFE66D',
             'warning_text' => '#633806',
             'danger_bg' => '#FCEBEB',
             'danger_text' => '#791F1F',
-            'info_bg' => '#E6F1FB',
-            'info_border' => '#85B7EB',
+            'info_bg' => '#FFF4CC',
+            'info_border' => '#E0B84A',
             'ready_bar' => '#639922',
-            'check_bar' => '#378ADD',
-            'warning_bar' => '#BA7517',
+            'check_bar' => '#FFE66D',
+            'warning_bar' => '#FFE66D',
             'danger_bar' => '#102c49',
             'neutral_dot' => '#d3d1c7',
             'text_inverse_soft' => '#f8fbff',
@@ -256,8 +259,8 @@ if (!function_exists('readinessThemePresets')) {
         $classic = array_replace($navy, [
             'page_bg' => '#f5f5f3',
             'surface_alt' => '#f5f5f3',
-            'topbar_bg' => '#0C447C',
-            'topbar_link' => '#B5D4F4',
+            'sidebar_bg' => '#0C447C',
+            'sidebar_link' => '#B5D4F4',
             'primary' => '#185FA5',
             'primary_hover' => '#0C447C',
             'link' => '#185FA5',
@@ -277,8 +280,8 @@ if (!function_exists('readinessThemePresets')) {
             'text' => '#081523',
             'text_muted' => '#1f3348',
             'text_soft' => '#445a70',
-            'topbar_bg' => '#06111c',
-            'topbar_link' => '#ffffff',
+            'sidebar_bg' => '#06111c',
+            'sidebar_link' => '#ffffff',
             'primary' => '#0b3d91',
             'primary_hover' => '#072b67',
             'link' => '#0b3d91',
@@ -295,8 +298,8 @@ if (!function_exists('readinessThemePresets')) {
             'warning_text' => '#5d3b00',
             'danger_bg' => '#fde2e1',
             'danger_text' => '#6c1111',
-            'info_bg' => '#dcebff',
-            'info_border' => '#69a7ff',
+            'info_bg' => '#FFF0B8',
+            'info_border' => '#D9A11F',
         ]);
 
         return [
@@ -319,4 +322,4 @@ if (!function_exists('readinessThemePresetConfig')) {
 define('APP_THEME_PRESET', getenv('READINESS_THEME_PRESET') ?: 'navy');
 define('APP_THEME', readinessThemePresetConfig(APP_THEME_PRESET));
 
-define('SITE_NAME', 'ระบบรายงานสถานะความพร้อม กองเรือยุทธการ');
+define('SITE_NAME', 'I-FRMS: Integrated Force Readiness Management System');
