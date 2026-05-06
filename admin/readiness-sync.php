@@ -101,25 +101,13 @@ $formatBytes = static function (int $bytes): string {
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="topbar">
-  <div>
-    <div style="font-weight:600">Sync รายการจาก Config</div>
-    <div style="font-size:12px;opacity:.8"><?= SITE_NAME ?></div>
-  </div>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../index.php">Dashboard</a>
-    <?php if (userCanEditReadiness($currentUser)): ?><a href="../input.php">กรอกข้อมูล</a><?php endif; ?>
-    <a href="readiness-display-settings.php">การแสดงผลมิติ</a>
-    <a href="readiness-items.php">จัดการรายการ</a>
-    <a href="manual-overrides.php">Manual Overrides</a>
-    <?php if (currentUserCan('manage:users')): ?><a href="users.php">ผู้ใช้</a><?php endif; ?>
-    <?php if (currentUserCan('manage:units')): ?><a href="units.php">หน่วย</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="api-clients.php">API Clients</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="mock-percent-mappings.php">Mock API Map</a><?php endif; ?>
-    <?php if (currentUserCan('view:audit')): ?><a href="audit-log.php">Audit Log</a><?php endif; ?>
-    <a href="../logout.php">ออกจากระบบ</a>
-  </div>
-</div>
+<?php
+$navBase = '../';
+$navCurrent = 'readiness_sync';
+$navPageTitle = 'Sync รายการจาก Config';
+$navPageSubtitle = SITE_NAME;
+require __DIR__ . '/../includes/app_shell_start.php';
+?>
 
 <div class="container container-wide">
   <?php if ($message): ?><div class="msg ok"><?= $h($message) ?></div><?php endif; ?>
@@ -257,5 +245,6 @@ $formatBytes = static function (int $bytes): string {
     </table>
   </div>
 </div>
+<?php require __DIR__ . '/../includes/app_shell_end.php'; ?>
 </body>
 </html>

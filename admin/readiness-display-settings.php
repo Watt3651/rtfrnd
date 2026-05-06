@@ -71,25 +71,13 @@ $h = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="topbar">
-  <div>
-    <div style="font-weight:600">การแสดงผลและเกณฑ์สถานะ</div>
-    <div style="font-size:12px;opacity:.8"><?= SITE_NAME ?></div>
-  </div>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../index.php">Dashboard</a>
-    <?php if (userCanEditReadiness($currentUser)): ?><a href="../input.php">กรอกข้อมูล</a><?php endif; ?>
-    <a href="readiness-items.php">จัดการรายการ</a>
-    <a href="readiness-sync.php">Sync Config</a>
-    <a href="manual-overrides.php">Manual Overrides</a>
-    <?php if (currentUserCan('manage:users')): ?><a href="users.php">ผู้ใช้</a><?php endif; ?>
-    <?php if (currentUserCan('manage:units')): ?><a href="units.php">หน่วย</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="api-clients.php">API Clients</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="mock-percent-mappings.php">Mock API Map</a><?php endif; ?>
-    <?php if (currentUserCan('view:audit')): ?><a href="audit-log.php">Audit Log</a><?php endif; ?>
-    <a href="../logout.php">ออกจากระบบ</a>
-  </div>
-</div>
+<?php
+$navBase = '../';
+$navCurrent = 'readiness_display';
+$navPageTitle = 'การแสดงผลและเกณฑ์สถานะ';
+$navPageSubtitle = SITE_NAME;
+require __DIR__ . '/../includes/app_shell_start.php';
+?>
 
 <div class="container container-narrow">
   <?php if ($message): ?><div class="msg ok"><?= $h($message) ?></div><?php endif; ?>
@@ -199,5 +187,6 @@ $h = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 
     <button class="btn-secondary" type="submit" onclick="return confirm('ยืนยันการล้างค่าที่ override ในฐานข้อมูล?')">กลับไปใช้ env/default</button>
   </form>
 </div>
+<?php require __DIR__ . '/../includes/app_shell_end.php'; ?>
 </body>
 </html>

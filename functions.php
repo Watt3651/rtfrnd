@@ -1430,6 +1430,10 @@ function sqlLimitPlaceholder(int $limit): int {
     return max(1, $limit);
 }
 
+function sqlOffsetPlaceholder(int $offset): int {
+    return max(0, $offset);
+}
+
 function db(): PDO {
     static $pdo = null;
 
@@ -2716,7 +2720,36 @@ function getUserById(int $userId): ?array {
     return $stmt->fetch() ?: null;
 }
 
-function getAuditLogs(array $filters = [], int $limit = 200): array {
+function getAuditLogCount(array $filters = []): int {
+    $clauses = [];
+    $params = [];
+    if (!empty($filters['action'])) {
+        $clauses[] = 'action = ?';
+        $params[] = $filters['action'];
+    }
+    if (!empty($filters['entity_type'])) {
+        $clauses[] = 'entity_type = ?';
+        $params[] = $filters['entity_type'];
+    }
+    if (!empty($filters['search'])) {
+        $clauses[] = '(actor_name LIKE ? OR entity_key LIKE ? OR details LIKE ?)';
+        $searchTerm = '%' . $filters['search'] . '%';
+        $params[] = $searchTerm;
+        $params[] = $searchTerm;
+        $params[] = $searchTerm;
+    }
+
+    $sql = 'SELECT COUNT(*) FROM audit_log';
+    if ($clauses) {
+        $sql .= ' WHERE ' . implode(' AND ', $clauses);
+    }
+
+    $stmt = db()->prepare($sql);
+    $stmt->execute($params);
+    return (int) $stmt->fetchColumn();
+}
+
+function getAuditLogs(array $filters = [], int $limit = 200, int $offset = 0): array {
     $clauses = [];
     $params = [];
     if (!empty($filters['action'])) {
@@ -2739,7 +2772,7 @@ function getAuditLogs(array $filters = [], int $limit = 200): array {
     if ($clauses) {
         $sql .= ' WHERE ' . implode(' AND ', $clauses);
     }
-    $sql .= ' ORDER BY created_at DESC, id DESC LIMIT ' . sqlLimitPlaceholder($limit);
+    $sql .= ' ORDER BY created_at DESC, id DESC LIMIT ' . sqlLimitPlaceholder($limit) . ' OFFSET ' . sqlOffsetPlaceholder($offset);
 
     $stmt = db()->prepare($sql);
     $stmt->execute($params);

@@ -60,23 +60,13 @@ $units = getUnits(false);
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="topbar">
-  <div>
-    <div style="font-weight:600">จัดการหน่วย</div>
-    <div style="font-size:12px;opacity:.8"><?= SITE_NAME ?></div>
-  </div>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../index.php">Dashboard</a>
-    <?php if (userCanEditReadiness(currentUser())): ?><a href="../input.php">กรอกข้อมูล</a><?php endif; ?>
-    <a href="users.php">จัดการผู้ใช้</a>
-    <?php if (currentUserCan('manage:items')): ?><a href="readiness-items.php">รายการประเมิน</a><?php endif; ?>
-    <?php if (currentUserCan('manage:items')): ?><a href="manual-overrides.php">Manual Overrides</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="api-clients.php">API Clients</a><?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?><a href="mock-percent-mappings.php">Mock API Map</a><?php endif; ?>
-    <?php if (currentUserCan('view:audit')): ?><a href="audit-log.php">Audit Log</a><?php endif; ?>
-    <a href="../logout.php">ออกจากระบบ</a>
-  </div>
-</div>
+<?php
+$navBase = '../';
+$navCurrent = 'units';
+$navPageTitle = 'จัดการหน่วย';
+$navPageSubtitle = SITE_NAME;
+require __DIR__ . '/../includes/app_shell_start.php';
+?>
 
 <div class="container container-sm">
   <?php if ($message): ?><div class="msg ok"><?= htmlspecialchars($message) ?></div><?php endif; ?>
@@ -162,5 +152,6 @@ $units = getUnits(false);
     </table>
   </div>
 </div>
+<?php require __DIR__ . '/../includes/app_shell_end.php'; ?>
 </body>
 </html>

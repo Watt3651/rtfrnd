@@ -17,6 +17,11 @@ if (!canAccessUnit($selectedUnitId)) {
 }
 
 $selectedUnit = getUnitById($selectedUnitId);
+$navBase = '';
+$navCurrent = 'input';
+$navPageTitle = 'กรอกข้อมูล';
+$navPageSubtitle = 'เจ้าหน้าที่' . ($selectedUnit ? ' — ' . (string) ($selectedUnit['name'] ?? '') : '');
+$navUserBadge = 'ผู้ใช้: ' . (string) ($user['name'] ?? '');
 $data = loadData($selectedUnitId);
 $rows = $data['rows'] ?? [];
 $integrationRows = $data['integration_rows'] ?? [];
@@ -99,8 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['rows'])) {
 <title>กรอกข้อมูล — <?= SITE_NAME ?></title>
 <link rel="stylesheet" href="app.css.php">
 <style>
-.topbar-right{display:flex;align-items:center;gap:16px;font-size:13px;flex-wrap:wrap}
-.topbar-right span{opacity:.8}
 .alert-success{background:var(--theme-success-bg);color:var(--theme-success-text);border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 table{background:var(--theme-surface);border-radius:10px;overflow:hidden;border:1px solid var(--theme-border-soft);margin-bottom:24px}
 th.col-left{text-align:left}
@@ -117,7 +120,7 @@ tr:last-child td{border-bottom:none}
 select.status-select{font-size:12px;padding:4px 8px;border:1px solid var(--theme-border-strong);border-radius:6px;background:var(--theme-surface);color:var(--theme-text);cursor:pointer;font-family:inherit}
 select.status-select:focus{outline:none;border-color:var(--theme-primary)}
 select.status-select.s-ready{background:var(--theme-success-bg);color:var(--theme-success-text);border-color:var(--theme-success-border)}
-select.status-select.s-check{background:var(--theme-info-bg);color:var(--theme-topbar-bg);border-color:var(--theme-info-border)}
+select.status-select.s-check{background:var(--theme-warning-bg);color:var(--theme-warning-text);border-color:var(--theme-warning-bar)}
 .cell-score{font-size:11px;color:var(--theme-text-soft);margin-top:8px;text-align:right}
 .row-score-cell{text-align:center;vertical-align:middle;min-width:160px}
 .row-score-box{display:flex;align-items:center;justify-content:center;min-height:92px;padding:14px 12px;border-radius:18px;background:linear-gradient(180deg,var(--theme-score-box-bg-start) 0%,var(--theme-score-box-bg-end) 100%);border:1px solid var(--theme-score-box-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
@@ -138,35 +141,7 @@ select.status-select.s-check{background:var(--theme-info-bg);color:var(--theme-t
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="topbar">
-  <div>
-    <div class="topbar-title"><?= SITE_NAME ?></div>
-    <div class="topbar-sub">หน้ากรอกข้อมูลเจ้าหน้าที่<?= $selectedUnit ? ' — ' . htmlspecialchars($selectedUnit['name']) : '' ?></div>
-  </div>
-  <div class="topbar-right">
-    <span>ผู้ใช้: <?= htmlspecialchars($user['name']) ?></span>
-    <a href="index.php">Dashboard</a>
-    <?php if (currentUserCan('manage:users')): ?>
-    <a href="admin/users.php">ผู้ใช้</a>
-    <?php endif; ?>
-    <?php if (currentUserCan('manage:units')): ?>
-    <a href="admin/units.php">หน่วย</a>
-    <?php endif; ?>
-    <?php if (currentUserCan('manage:items')): ?>
-    <a href="admin/readiness-items.php">รายการประเมิน</a>
-    <a href="admin/readiness-display-settings.php">การแสดงผลมิติ</a>
-    <a href="admin/manual-overrides.php">Manual Overrides</a>
-    <?php endif; ?>
-    <?php if (currentUserCan('manage:api')): ?>
-    <a href="admin/api-clients.php">API</a>
-    <a href="admin/mock-percent-mappings.php">Mock API Map</a>
-    <?php endif; ?>
-    <?php if (currentUserCan('view:audit')): ?>
-    <a href="admin/audit-log.php">Audit</a>
-    <?php endif; ?>
-    <a href="logout.php">ออกจากระบบ</a>
-  </div>
-</div>
+<?php require __DIR__ . '/includes/app_shell_start.php'; ?>
 
 <?php if (currentUserCan('edit:all_units') && $availableUnits): ?>
 <div class="container" style="padding-bottom:0">
@@ -328,5 +303,6 @@ function updateSelect(el) {
     if (score === 1) el.classList.add('s-check');
 }
 </script>
+<?php require __DIR__ . '/includes/app_shell_end.php'; ?>
 </body>
 </html>

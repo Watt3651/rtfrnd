@@ -48,6 +48,12 @@ foreach (array_keys($items) as $row) {
     $rowScores[$row] = calcRowScore($row, $rows);
     $rowContributions[$row] = calcRowContribution($row, $rows);
 }
+
+$navBase = '';
+$navCurrent = 'dashboard';
+$navPageTitle = 'Dashboard';
+$navPageSubtitle = 'สถานะความพร้อม' . ($selectedUnit ? ' — ' . (string) $selectedUnit['name'] : '');
+$navUserBadge = null;
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -73,13 +79,13 @@ body.tv-mode{background:radial-gradient(circle at top,var(--theme-page-bg-tv-sta
 .overall-score{font-size:58px;font-weight:700;line-height:1;letter-spacing:-0.03em}
 .overall-label{font-size:14px;color:rgba(255,255,255,.78);margin-bottom:6px}
 .overall-bar-wrap{flex:1;min-width:240px;height:16px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
-.overall-bar{height:100%;border-radius:999px;transition:width .5s ease;background:linear-gradient(90deg,var(--theme-accent-gold-strong) 0%,var(--theme-accent-gold) 100%)!important}
+.overall-bar{height:100%;border-radius:999px;transition:width .5s ease;background:#FFE66D!important}
 .status-pill{display:inline-block;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.16)!important;color:var(--theme-primary-text)!important;border:1px solid rgba(255,255,255,.18)}
 .updated{font-size:12px;color:rgba(255,255,255,.82);margin-left:auto}
 
 /* Summary grid */
 .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.metric-card{--accent:var(--theme-accent-sky);--accent-strong:var(--theme-accent-sky-strong);--card-border:rgba(147,197,253,.16);--card-bg-start:var(--theme-navy-850);--card-bg-end:var(--theme-navy-700);--card-ring:rgba(147,197,253,.07);background:linear-gradient(180deg,var(--card-bg-start) 0%,var(--card-bg-end) 100%);border:1px solid var(--card-border);border-radius:18px;padding:18px 18px 20px;box-shadow:0 16px 40px rgba(8,21,35,.24);min-height:168px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.metric-card{--accent:var(--theme-accent-sky);--accent-strong:var(--theme-accent-sky-strong);--card-border:rgba(147,197,253,.20);--card-bg-start:#06101a;--card-bg-end:#0a1623;--card-ring:rgba(147,197,253,.02);background:linear-gradient(180deg,var(--card-bg-start) 0%,var(--card-bg-end) 100%);border:1px solid var(--card-border);border-radius:18px;padding:18px 18px 20px;box-shadow:0 20px 48px rgba(4,10,18,.44),inset 0 1px 0 rgba(255,255,255,.02);min-height:168px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .metric-card::before{content:'';position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-strong) 100%)}
 .metric-card::after{content:'';position:absolute;right:-28px;bottom:-42px;width:110px;height:110px;border-radius:50%;background:var(--card-ring)}
 .metric-card>*{position:relative;z-index:1}
@@ -92,9 +98,9 @@ body.tv-mode{background:radial-gradient(circle at top,var(--theme-page-bg-tv-sta
 .metric-bar-wrap{height:8px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden;margin-top:10px}
 .metric-bar{height:100%;border-radius:999px}
 .metric-status{font-size:12px;margin-top:8px;color:rgba(219,234,254,.78)}
-.metric-card.theme-personnel{--accent:var(--theme-accent-teal);--accent-strong:var(--theme-accent-teal-strong);--card-border:rgba(45,212,191,.18);--card-bg-start:var(--theme-navy-900);--card-bg-end:var(--theme-navy-700);--card-ring:rgba(45,212,191,.10)}
-.metric-card.theme-material{--accent:var(--theme-accent-gold);--accent-strong:var(--theme-accent-gold-strong);--card-border:rgba(216,169,58,.22);--card-bg-start:var(--theme-navy-900);--card-bg-end:var(--theme-navy-700);--card-ring:rgba(216,169,58,.12)}
-.metric-card.theme-tactic{--accent:var(--theme-accent-slate);--accent-strong:var(--theme-accent-slate-strong);--card-border:rgba(148,163,184,.20);--card-bg-start:var(--theme-navy-950);--card-bg-end:var(--theme-navy-700);--card-ring:rgba(148,163,184,.11)}
+.metric-card.theme-personnel{--accent:var(--theme-accent-teal);--accent-strong:var(--theme-accent-teal-strong);--card-border:rgba(45,212,191,.22);--card-bg-start:#041316;--card-bg-end:#0a1d21;--card-ring:rgba(45,212,191,.03)}
+.metric-card.theme-material{--accent:var(--theme-accent-gold);--accent-strong:var(--theme-accent-gold-strong);--card-border:rgba(216,169,58,.24);--card-bg-start:#141108;--card-bg-end:#1c1810;--card-ring:rgba(216,169,58,.03)}
+.metric-card.theme-tactic{--accent:var(--theme-accent-slate);--accent-strong:var(--theme-accent-slate-strong);--card-border:rgba(148,163,184,.22);--card-bg-start:#050e18;--card-bg-end:#0c1824;--card-ring:rgba(148,163,184,.03)}
 .metric-card.theme-personnel .metric-icon{background:linear-gradient(145deg,rgba(94,234,212,.95) 0%,rgba(45,212,191,.82) 58%,rgba(12,34,56,.22) 100%);color:#072a2c;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 28px rgba(6,78,73,.24)}
 .metric-card.theme-material .metric-icon{background:linear-gradient(145deg,rgba(247,207,113,.98) 0%,rgba(216,169,58,.88) 56%,rgba(89,59,10,.24) 100%);color:#342106;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 14px 28px rgba(99,56,6,.24)}
 .metric-card.theme-tactic .metric-icon{background:linear-gradient(145deg,rgba(226,232,240,.95) 0%,rgba(148,163,184,.82) 54%,rgba(8,21,35,.28) 100%);color:#081523;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 14px 28px rgba(15,41,66,.26)}
@@ -106,17 +112,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:var(--theme-
 th{background:var(--theme-surface-alt);font-weight:600;font-size:12px;color:var(--theme-text-muted);padding:10px 12px;text-align:center;border-bottom:1px solid var(--theme-border-soft);white-space:nowrap}
 th.col-left{text-align:left}
 td{padding:10px 12px;border-bottom:1px solid var(--theme-border-row);vertical-align:top}
-td.dim-cell{font-weight:600;font-size:13px;white-space:nowrap}
+td.dim-cell{font-weight:600;font-size:16px;white-space:nowrap}
 td.dim-weight{font-size:11px;color:var(--theme-text-soft);font-weight:400}
 tr:last-child td{border-bottom:none}
 .item-list{list-style:none;padding:0}
-.item-list li{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12px}
+.item-list li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:15px}
 .item-list a{color:var(--theme-link);text-decoration:none}
 .item-list a:hover{color:var(--theme-link-hover);text-decoration:underline}
-.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .dot-ready{background:var(--theme-ready-bar)}
 .dot-check{background:var(--theme-check-bar)}
 .dot-none{background:var(--theme-neutral-dot)}
+.status-label{color:var(--theme-text-soft);font-size:13px}
 .cell-score{font-size:11px;color:var(--theme-text-soft);margin-top:6px}
 .row-score-cell{text-align:center;vertical-align:middle;min-width:160px}
 .row-score-box{display:flex;align-items:center;justify-content:center;min-height:92px;padding:14px 12px;border-radius:18px;background:linear-gradient(180deg,var(--theme-score-box-bg-start) 0%,var(--theme-score-box-bg-end) 100%);border:1px solid var(--theme-score-box-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
@@ -138,11 +145,19 @@ tr:last-child td{border-bottom:none}
   .row-score-box{min-height:108px}
   .row-score-num{font-size:44px}
 }
-body.tv-mode .topbar{display:none}
 body.tv-mode .container{max-width:min(96vw,1920px);padding:28px 32px 40px}
 body.tv-mode .dashboard-toolbar{position:sticky;top:14px;z-index:20;margin-bottom:22px}
 body.tv-mode .tv-toggle{margin-left:auto;background:var(--theme-navy-800);box-shadow:0 18px 40px rgba(8,21,35,.34)}
-body.tv-mode .section-title{font-size:22px;font-weight:700;margin-bottom:18px;padding-bottom:12px;padding-left:16px;color:#ffffff;border-bottom-color:rgba(255,255,255,.22);border-left:4px solid var(--theme-accent-gold);letter-spacing:.01em;text-shadow:0 2px 10px rgba(8,21,35,.45)}
+body.tv-mode .section-title{font-size:22px;font-weight:700;margin-bottom:18px;padding-bottom:12px;padding-left:16px;color: #fff;border-bottom-color:rgba(255,255,255,.22);border-left:4px solid var(--theme-accent-gold);letter-spacing:.01em;text-shadow:0 2px 10px rgba(8,21,35,.45)}
+body.tv-mode .tv-unit-title,
+body.tv-mode .tv-overall-title,
+body.tv-mode .tv-detail-title{color:#000;border-bottom-color:rgba(0,0,0,.18);text-shadow:none}
+body.tv-mode .tv-detail-wrap table,
+body.tv-mode .tv-detail-wrap th,
+body.tv-mode .tv-detail-wrap td,
+body.tv-mode .tv-detail-wrap .dim-weight,
+body.tv-mode .tv-detail-wrap .item-list li span,
+body.tv-mode .tv-detail-wrap .cell-score{color:#000}
 body.tv-mode .summary-grid{gap:20px}
 body.tv-mode .metric-card{min-height:230px;padding:24px 24px 28px;border-radius:24px}
 body.tv-mode .metric-card::before{height:6px}
@@ -164,9 +179,11 @@ body.tv-mode .table-wrap{overflow:visible}
 body.tv-mode table{font-size:16px;border-radius:18px}
 body.tv-mode th{font-size:15px;padding:16px}
 body.tv-mode td{padding:16px 14px}
-body.tv-mode .dim-cell{font-size:16px}
+body.tv-mode .dim-cell{font-size:20px}
 body.tv-mode .dim-weight{font-size:13px}
-body.tv-mode .item-list li{font-size:15px;padding:4px 0}
+body.tv-mode .item-list li{font-size:18px;gap:10px;padding:5px 0}
+body.tv-mode .dot{width:11px;height:11px}
+body.tv-mode .status-label{font-size:15px}
 body.tv-mode .cell-score{font-size:13px;margin-top:10px}
 body.tv-mode .row-score-box{min-height:132px;border-radius:22px;background:linear-gradient(180deg,var(--theme-surface-tv-row-start) 0%,var(--theme-surface-tv-row-end) 100%)}
 body.tv-mode .row-score-num{font-size:54px}
@@ -177,40 +194,7 @@ body.tv-mode .page-footer{display:none}
 </head>
 <body class="<?= $tvMode ? 'tv-mode' : '' ?>">
 
-<div class="topbar">
-  <div>
-    <div class="topbar-title"><?= SITE_NAME ?></div>
-    <div class="topbar-sub">Dashboard สถานะความพร้อม<?= $selectedUnit ? ' — ' . htmlspecialchars($selectedUnit['name']) : '' ?></div>
-  </div>
-  <div class="topbar-right">
-    <?php if ($currentUser): ?>
-      <?php if (userCanEditReadiness($currentUser)): ?>
-      <a href="input.php">กรอกข้อมูล</a>
-      <?php endif; ?>
-      <?php if (currentUserCan('manage:users')): ?>
-      <a href="admin/users.php">จัดการผู้ใช้</a>
-      <?php endif; ?>
-      <?php if (currentUserCan('manage:units')): ?>
-      <a href="admin/units.php">จัดการหน่วย</a>
-      <?php endif; ?>
-      <?php if (currentUserCan('manage:items')): ?>
-      <a href="admin/readiness-items.php">รายการประเมิน</a>
-      <a href="admin/readiness-display-settings.php">การแสดงผลมิติ</a>
-      <a href="admin/manual-overrides.php">Manual Overrides</a>
-      <?php endif; ?>
-      <?php if (currentUserCan('manage:api')): ?>
-      <a href="admin/api-clients.php">API Clients</a>
-      <a href="admin/mock-percent-mappings.php">Mock API Map</a>
-      <?php endif; ?>
-      <?php if (currentUserCan('view:audit')): ?>
-      <a href="admin/audit-log.php">Audit Log</a>
-      <?php endif; ?>
-      <a href="logout.php">ออกจากระบบ</a>
-    <?php else: ?>
-      <a href="login.php">เข้าสู่ระบบเจ้าหน้าที่ →</a>
-    <?php endif; ?>
-  </div>
-</div>
+<?php require __DIR__ . '/includes/app_shell_start.php'; ?>
 
 <div class="container">
   <div class="dashboard-toolbar">
@@ -234,8 +218,8 @@ body.tv-mode .page-footer{display:none}
   </div>
 
   <?php if ($unitSummary): ?>
-  <div class="section-title">ภาพรวมแยกตามหน่วย</div>
-  <div class="summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="section-title tv-unit-title">ภาพรวมแยกตามหน่วย</div>
+  <div class="summary-grid tv-unit-summary-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <?php foreach ($unitSummary as $summary): ?>
     <a href="?unit_id=<?= (int) $summary['unit']['id'] ?><?= $tvMode ? '&amp;tv=1' : '' ?>" style="text-decoration:none;color:inherit">
       <div class="metric-card" style="height:100%">
@@ -269,8 +253,8 @@ body.tv-mode .page-footer{display:none}
   <?php endif; ?>
 
   <!-- Overall -->
-  <div class="section-title">ภาพรวมสถานะความพร้อม</div>
-  <div class="overall-card">
+  <div class="section-title tv-overall-title">ภาพรวมสถานะความพร้อม</div>
+  <div class="overall-card tv-overall-card">
     <div class="overall-main">
       <div class="overall-icon" aria-hidden="true">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -349,7 +333,7 @@ body.tv-mode .page-footer{display:none}
   </div>
 
   <!-- Detail table -->
-  <div class="section-title">รายละเอียดแต่ละมิติ</div>
+  <div class="section-title tv-detail-title">รายละเอียดแต่ละมิติ</div>
   <div class="config-note">คอลัมน์สรุปและแถวสรุปท้ายตารางจะแสดงเฉพาะคะแนนรวมจริงที่ถูกคูณน้ำหนักแล้ว เพื่อให้อ่านค่าได้ตรงและชัดเจนขึ้น</div>
   <?php if (READINESS_VISIBLE_ROWS !== '' || READINESS_CALCULATED_ROWS !== ''): ?>
   <div class="config-note">
@@ -357,7 +341,7 @@ body.tv-mode .page-footer{display:none}
     มิติที่ใช้คำนวณ: <strong><?= htmlspecialchars(implode(', ', array_map(static fn(string $rowId): string => $allItems[$rowId]['label'] ?? $rowId, readinessCalculatedRowIds())), ENT_QUOTES, 'UTF-8') ?></strong>
   </div>
   <?php endif; ?>
-  <div class="table-wrap">
+  <div class="table-wrap tv-detail-wrap">
   <table>
     <thead>
       <tr>
@@ -395,7 +379,7 @@ body.tv-mode .page-footer{display:none}
             $cls = $v===2 ? 'dot-ready' : ($v===1 ? 'dot-check' : 'dot-none');
             $lbl = $v===2 ? 'พร้อม' : ($v===1 ? 'ตรวจสอบ' : '—');
           ?>
-            <li><span class="dot <?= $cls ?>"></span><?= renderItemName($item) ?> <span style="color:var(--theme-text-soft);font-size:11px">(<?= $lbl ?>)</span></li>
+            <li><span class="dot <?= $cls ?>"></span><?= renderItemName($item) ?> <span class="status-label">(<?= $lbl ?>)</span></li>
           <?php endforeach; ?>
           </ul>
           <div class="cell-score">คะแนน: <strong><?= number_format($cs,2) ?>%</strong></div>
@@ -438,5 +422,6 @@ body.tv-mode .page-footer{display:none}
     <?= SITE_NAME ?> — ระบบสถานะความพร้อมภายใน กองเรือยุทธการ
   </div>
 </div>
+<?php require __DIR__ . '/includes/app_shell_end.php'; ?>
 </body>
 </html>
